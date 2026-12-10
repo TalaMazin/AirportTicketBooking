@@ -32,7 +32,7 @@ public static class ConsoleInput
             if (text != null)
                 return text;
 
-            ConsoleOutput.Error("A value is required.");
+            Console.WriteLine("A value is required.");
         }
     }
 
@@ -46,7 +46,7 @@ public static class ConsoleInput
             if (int.TryParse(text, out int number) && number >= min && number <= max)
                 return number;
 
-            ConsoleOutput.Error($"Enter a number from {min} to {max}.");
+            Console.WriteLine($"Enter a number from {min} to {max}.");
         }
     }
 
@@ -61,7 +61,7 @@ public static class ConsoleInput
             if (decimal.TryParse(text, out decimal number))
                 return number;
 
-            ConsoleOutput.Error($"'{text}' is not a number. Enter a number such as 250 or 199.99.");
+            Console.WriteLine($"'{text}' is not a number. Enter a number such as 250 or 199.99.");
         }
     }
 
@@ -76,7 +76,7 @@ public static class ConsoleInput
             if (DateOnly.TryParseExact(text, "yyyy-MM-dd", out DateOnly date))
                 return date;
 
-            ConsoleOutput.Error($"'{text}' is not a date. Use the format yyyy-MM-dd, for example 2027-03-15.");
+            Console.WriteLine($"'{text}' is not a date. Use the format yyyy-MM-dd, for example 2027-03-15.");
         }
     }
 
@@ -95,7 +95,7 @@ public static class ConsoleInput
             if (text == "2") return FlightClass.Business;
             if (text == "3") return FlightClass.FirstClass;
 
-            ConsoleOutput.Error("Enter 1, 2 or 3.");
+            Console.WriteLine("Enter 1, 2 or 3.");
         }
     }
 

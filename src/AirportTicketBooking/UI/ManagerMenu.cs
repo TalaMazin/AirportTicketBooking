@@ -30,7 +30,7 @@ public sealed class ManagerMenu(BookingService bookings, FlightImportService imp
     private async Task FilterBookingsAsync()
     {
         ConsoleOutput.Title("Filter bookings");
-        ConsoleOutput.Info("Leave a question blank to skip it.");
+        Console.WriteLine("Leave a question blank to skip it.");
 
         var filter = new BookingFilter
         {
@@ -54,7 +54,7 @@ public sealed class ManagerMenu(BookingService bookings, FlightImportService imp
     private async Task ImportFlightsAsync()
     {
         ConsoleOutput.Title("Import flights");
-        ConsoleOutput.Info("Sample files: SampleData/flights.csv and SampleData/flights-with-errors.csv");
+        Console.WriteLine("Sample files: SampleData/flights.csv and SampleData/flights-with-errors.csv");
 
         var path = ConsoleInput.ReadRequired("Path to the CSV file").Trim('"');
 
@@ -68,11 +68,11 @@ public sealed class ManagerMenu(BookingService bookings, FlightImportService imp
 
         if (errors.Count == 0)
         {
-            ConsoleOutput.Success("The flights were imported.");
+            Console.WriteLine("The flights were imported.");
             return;
         }
 
-        ConsoleOutput.Error($"The file has {errors.Count} error(s), so no flights were imported. Fix them and try again:");
+        Console.WriteLine($"The file has {errors.Count} error(s), so no flights were imported. Fix them and try again:");
         foreach (var error in errors)
         {
             Console.WriteLine($"  Line {error.Line}, {error.Field}: {error.Message}");

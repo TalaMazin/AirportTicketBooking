@@ -12,21 +12,6 @@ public static class ConsoleOutput
         Console.WriteLine($"=== {text} ===");
     }
 
-    public static void Success(string message)
-    {
-        WriteInColor(message, ConsoleColor.Green);
-    }
-
-    public static void Error(string message)
-    {
-        WriteInColor(message, ConsoleColor.Red);
-    }
-
-    public static void Info(string message)
-    {
-        WriteInColor(message, ConsoleColor.DarkGray);
-    }
-
     // 2100 -> "2,100.00", and null (class not offered) -> "-"
     public static string Price(decimal? price)
     {
@@ -45,7 +30,7 @@ public static class ConsoleOutput
             Console.WriteLine($"    Economy: {Price(f.EconomyPrice)} | Business: {Price(f.BusinessPrice)} | First Class: {Price(f.FirstClassPrice)}");
         }
 
-        Info($"{flights.Count} flight(s) found.");
+        Console.WriteLine($"{flights.Count} flight(s) found.");
     }
 
     // showPassenger is true for the manager, who sees everyone's bookings
@@ -62,18 +47,11 @@ public static class ConsoleOutput
             }
         }
 
-        Info($"{bookings.Count} booking(s) found.");
+        Console.WriteLine($"{bookings.Count} booking(s) found.");
     }
 
     private static string Route(Flight f)
     {
         return $"{f.DepartureAirport}, {f.DepartureCountry} → {f.ArrivalAirport}, {f.DestinationCountry}";
-    }
-
-    private static void WriteInColor(string message, ConsoleColor color)
-    {
-        Console.ForegroundColor = color;
-        Console.WriteLine(message);
-        Console.ResetColor();
     }
 }

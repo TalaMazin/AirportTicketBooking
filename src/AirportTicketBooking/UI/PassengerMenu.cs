@@ -14,7 +14,7 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
             return;
         }
 
-        ConsoleOutput.Success($"Welcome, {passenger.FullName}!");
+        Console.WriteLine($"Welcome, {passenger.FullName}!");
 
         while (true)
         {
@@ -46,7 +46,7 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
             }
             catch (AppException exception)
             {
-                ConsoleOutput.Error(exception.Message);
+                Console.WriteLine(exception.Message);
             }
         }
     }
@@ -62,7 +62,7 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
             return existing;
         }
 
-        ConsoleOutput.Info("No passenger has this passport number yet, so a new profile will be created.");
+        Console.WriteLine("No passenger has this passport number yet, so a new profile will be created.");
         var name = ConsoleInput.ReadRequired("Full name");
 
         try
@@ -71,7 +71,7 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
         }
         catch (AppException exception)
         {
-            ConsoleOutput.Error(exception.Message);
+            Console.WriteLine(exception.Message);
             return null;
         }
     }
@@ -79,7 +79,7 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
     private async Task<List<Flight>> SearchAsync()
     {
         ConsoleOutput.Title("Search flights");
-        ConsoleOutput.Info("Leave a question blank to skip it.");
+        Console.WriteLine("Leave a question blank to skip it.");
 
         var criteria = new FlightSearchCriteria
         {
@@ -110,14 +110,14 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
         var flight = await flights.FindAsync(flightNumber);
         if (flight == null)
         {
-            ConsoleOutput.Error($"Flight '{flightNumber}' was not found.");
+            Console.WriteLine($"Flight '{flightNumber}' was not found.");
             return;
         }
 
         var flightClass = ChooseClass(flight);
         var booking = await bookings.BookAsync(passenger.Id, flight.FlightNumber, flightClass);
 
-        ConsoleOutput.Success($"Booked! Your booking ID is {booking.Id}. Price: {ConsoleOutput.Price(booking.Price)}.");
+        Console.WriteLine($"Booked! Your booking ID is {booking.Id}. Price: {ConsoleOutput.Price(booking.Price)}.");
     }
 
     private async Task<List<BookingDetails>> ShowBookingsAsync(Passenger passenger)
@@ -141,14 +141,14 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
         var newFlight = await flights.FindAsync(newFlightNumber);
         if (newFlight == null)
         {
-            ConsoleOutput.Error($"Flight '{newFlightNumber}' was not found.");
+            Console.WriteLine($"Flight '{newFlightNumber}' was not found.");
             return;
         }
 
         var newClass = ChooseClass(newFlight);
         var updated = await bookings.ModifyAsync(passenger.Id, bookingId, newFlight.FlightNumber, newClass);
 
-        ConsoleOutput.Success($"Booking {updated.Id} updated. New price: {ConsoleOutput.Price(updated.Price)}.");
+        Console.WriteLine($"Booking {updated.Id} updated. New price: {ConsoleOutput.Price(updated.Price)}.");
     }
 
     private async Task CancelAsync(Passenger passenger)
@@ -166,7 +166,7 @@ public sealed class PassengerMenu(PassengerService passengers, FlightService fli
         }
 
         await bookings.CancelAsync(passenger.Id, bookingId);
-        ConsoleOutput.Success($"Booking {bookingId} was cancelled.");
+        Console.WriteLine($"Booking {bookingId} was cancelled.");
     }
 
     // shows only the classes this flight has, with their prices

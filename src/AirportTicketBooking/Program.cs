@@ -67,12 +67,12 @@ catch (InputClosedException)
 catch (InvalidDataException exception)
 {
     // a data file has wrong data in it (maybe someone edited it by hand)
-    ConsoleOutput.Error(exception.Message);
+    Console.WriteLine(exception.Message);
 }
 catch (IOException exception)
 {
     // could not open a data file (maybe another program is using it)
-    ConsoleOutput.Error($"A data file could not be read or written: {exception.Message}");
+    Console.WriteLine($"A data file could not be read or written: {exception.Message}");
 }
 
 Console.WriteLine("Goodbye!");
