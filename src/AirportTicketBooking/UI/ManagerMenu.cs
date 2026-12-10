@@ -4,7 +4,7 @@ using AirportTicketBooking.Validation;
 
 namespace AirportTicketBooking.UI;
 
-public sealed class ManagerMenu(FlightService flights, BookingService bookings, FlightImportService importer)
+public sealed class ManagerMenu(BookingService bookings, FlightImportService importer)
 {
     public async Task RunAsync()
     {
@@ -14,17 +14,15 @@ public sealed class ManagerMenu(FlightService flights, BookingService bookings, 
             Console.WriteLine("  1) Filter bookings");
             Console.WriteLine("  2) Import flights from a CSV file");
             Console.WriteLine("  3) Show flight validation rules");
-            Console.WriteLine("  4) View all flights");
             Console.WriteLine("  0) Back");
 
-            var choice = ConsoleInput.ReadNumber("Choose an option", 0, 4);
+            var choice = ConsoleInput.ReadNumber("Choose an option", 0, 3);
             switch (choice)
             {
                 case 0: return;
                 case 1: await FilterBookingsAsync(); break;
                 case 2: await ImportFlightsAsync(); break;
                 case 3: ShowValidationRules(); break;
-                case 4: ConsoleOutput.PrintFlights(await flights.GetAllAsync()); break;
             }
         }
     }

@@ -6,12 +6,6 @@ namespace AirportTicketBooking.Services;
 
 public sealed class FlightService(FlightRepository flights)
 {
-    public async Task<List<Flight>> GetAllAsync()
-    {
-        var allFlights = await flights.GetAllAsync();
-        return allFlights.OrderBy(f => f.DepartureDate).ToList();
-    }
-
     // search only the flights that didn't leave yet
     public async Task<List<Flight>> SearchAsync(FlightSearchCriteria criteria)
     {

@@ -7,7 +7,6 @@ namespace AirportTicketBooking.Validation;
 public sealed record ValidationError(string Field, string Message);
 
 // checks a flight using the attributes in Flight.cs (with reflection)
-// so if I add a new attribute there, it gets checked here and shown to the manager automatically
 public static class FlightValidator
 {
     public static List<ValidationError> Validate(Flight flight)
@@ -60,8 +59,6 @@ public static class FlightValidator
         return errors;
     }
 
-    // for the "show validation rules" option in the manager menu
-    // one line per field, e.g. "Departure Date: Type: Date Time, Constraint: Required, Allowed Range (today → future)"
     public static List<string> DescribeRules()
     {
         var result = new List<string>();
@@ -83,7 +80,7 @@ public static class FlightValidator
 
             string name = ToDisplayName(property.Name);
             string type = GetTypeName(property.PropertyType);
-            result.Add($"{name}: Type: {type}, Constraint: {string.Join(", ", constraints)}");
+            result.Add($"{name}:\n  Type: {type}\n  Constraint: {string.Join(", ", constraints)}");
         }
 
         return result;

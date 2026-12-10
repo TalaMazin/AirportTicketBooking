@@ -5,8 +5,8 @@ using AirportTicketBooking.UI;
 
 Console.OutputEncoding = Encoding.UTF8;
 
-var dataDirectory = Environment.GetEnvironmentVariable("AIRPORT_DATA_DIR")
-                    ?? Path.Combine(AppContext.BaseDirectory, "Data");
+// the data files are saved in a "Data" folder next to the app
+var dataDirectory = Path.Combine(AppContext.BaseDirectory, "Data");
 
 // first run: there is no data folder yet, so start with the sample flights, passengers and bookings
 if (!Directory.Exists(dataDirectory))
@@ -30,11 +30,10 @@ var passengerService = new PassengerService(passengerRepository);
 var importService = new FlightImportService(flightRepository);
 
 var passengerMenu = new PassengerMenu(passengerService, flightService, bookingService);
-var managerMenu = new ManagerMenu(flightService, bookingService, importService);
+var managerMenu = new ManagerMenu(bookingService, importService);
 
 // 3. main menu
 Console.WriteLine("Airport Ticket Booking System");
-ConsoleOutput.Info($"Data folder: {dataDirectory}");
 
 try
 {
