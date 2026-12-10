@@ -9,15 +9,20 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
     public async Task<Booking> BookAsync(string passengerId, string flightNumber, FlightClass flightClass)
     {
         var flight = await GetFlightAsync(flightNumber);
-        await CheckCanBookAsync(passengerId, flight, flightClass, bookingIdToIgnore: "");
+        CheckFlight(flight, flightClass);
+
+        if (await HasBookingOnFlightAsync(passengerId, flight.FlightNumber))
+        {
+            throw new AppException($"You already have a booking on flight {flight.FlightNumber}.");
+        }
 
         var booking = new Booking
         {
-            Id = CreateBookingId(),
+            Id = await CreateBookingIdAsync(),
             FlightNumber = flight.FlightNumber,
             PassengerId = passengerId,
             Class = flightClass,
-            Price = flight.GetPrice(flightClass)!.Value, // ! is safe: CheckCanBookAsync made sure the class is offered
+            Price = flight.GetPrice(flightClass)!.Value, // ! is safe: CheckFlight made sure the class is offered
             BookedAt = DateTime.Now,
         };
 
@@ -29,7 +34,15 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
     {
         var booking = await GetChangeableBookingAsync(passengerId, bookingId);
         var newFlight = await GetFlightAsync(newFlightNumber);
-        await CheckCanBookAsync(passengerId, newFlight, newClass, bookingIdToIgnore: booking.Id);
+        CheckFlight(newFlight, newClass);
+
+        // moving to a different flight: the passenger can't already have a booking on it
+        // (staying on the same flight to change the class is fine)
+        bool movingToOtherFlight = newFlight.FlightNumber != booking.FlightNumber;
+        if (movingToOtherFlight && await HasBookingOnFlightAsync(passengerId, newFlight.FlightNumber))
+        {
+            throw new AppException($"You already have a booking on flight {newFlight.FlightNumber}.");
+        }
 
         // Booking is a record, so "with" makes a copy with only these properties changed.
         var updatedBooking = booking with
@@ -71,13 +84,21 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
         var allFlights = await flights.GetAllAsync();
         var allPassengers = await passengers.GetAllAsync();
 
-        var query =
-            from booking in allBookings
-            join flight in allFlights on booking.FlightNumber equals flight.FlightNumber
-            join passenger in allPassengers on booking.PassengerId equals passenger.Id
-            select new BookingDetails(booking, flight, passenger);
+        var result = new List<BookingDetails>();
 
-        return query.ToList();
+        foreach (var booking in allBookings)
+        {
+            // find the flight and the passenger of this booking
+            var flight = allFlights.FirstOrDefault(f => f.FlightNumber == booking.FlightNumber);
+            var passenger = allPassengers.FirstOrDefault(p => p.Id == booking.PassengerId);
+
+            if (flight != null && passenger != null)
+            {
+                result.Add(new BookingDetails(booking, flight, passenger));
+            }
+        }
+
+        return result;
     }
 
     private async Task<Flight> GetFlightAsync(string flightNumber)
@@ -91,7 +112,8 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
         return flight;
     }
 
-    private async Task CheckCanBookAsync(string passengerId, Flight flight, FlightClass flightClass, string bookingIdToIgnore)
+    // the flight must not have left yet, and it must have this class
+    private static void CheckFlight(Flight flight, FlightClass flightClass)
     {
         if (flight.HasDeparted(DateTime.Now))
         {
@@ -103,18 +125,13 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
             throw new AppException($"Flight {flight.FlightNumber} does not offer {flightClass.ToDisplayName()} class.");
         }
 
-        // A passenger can't book the same flight twice.
-        // When modifying, the booking being changed is ignored, so you can change class on the same flight.
-        var allBookings = await bookings.GetAllAsync();
-        var alreadyBooked = allBookings.Any(existing =>
-            existing.Id != bookingIdToIgnore
-            && existing.PassengerId == passengerId
-            && existing.FlightNumber == flight.FlightNumber);
+    }
 
-        if (alreadyBooked)
-        {
-            throw new AppException($"You already have a booking on flight {flight.FlightNumber}.");
-        }
+    // a passenger can't book the same flight twice
+    private async Task<bool> HasBookingOnFlightAsync(string passengerId, string flightNumber)
+    {
+        var allBookings = await bookings.GetAllAsync();
+        return allBookings.Any(b => b.PassengerId == passengerId && b.FlightNumber == flightNumber);
     }
 
     private async Task<Booking> GetChangeableBookingAsync(string passengerId, string bookingId)
@@ -133,5 +150,20 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
 
         return booking;
     }
-    private static string CreateBookingId() => "BK-" + Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper();
+    // the next id is the biggest number + 1, for example: BK-1, BK-2 -> BK-3
+    private async Task<string> CreateBookingIdAsync()
+    {
+        var allBookings = await bookings.GetAllAsync();
+        int biggest = 0;
+
+        foreach (var booking in allBookings)
+        {
+            if (int.TryParse(booking.Id.Replace("BK-", ""), out int number) && number > biggest)
+            {
+                biggest = number;
+            }
+        }
+
+        return "BK-" + (biggest + 1);
+    }
 }

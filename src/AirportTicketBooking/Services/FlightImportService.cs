@@ -4,7 +4,7 @@ using AirportTicketBooking.Validation;
 
 namespace AirportTicketBooking.Services;
 
-public sealed record ImportError(int Line, string Field, string Message);
+public sealed record ImportError(int Line, string Message);
 
 // imports flights from a csv file
 // if there is any error nothing is saved, so the manager fixes the file and imports it again
@@ -15,19 +15,15 @@ public sealed class FlightImportService(FlightRepository flights)
     {
         if (!File.Exists(path))
         {
-            return new List<ImportError> { new ImportError(0, "File", $"File '{path}' was not found.") };
+            return new List<ImportError> { new ImportError(0, $"File '{path}' was not found.") };
         }
 
         string[] lines = await File.ReadAllLinesAsync(path);
-        return await ImportLinesAsync(lines);
-    }
 
-    public async Task<List<ImportError>> ImportLinesAsync(string[] lines)
-    {
         // the file must have the same header as flights.csv
         if (lines.Length == 0 || lines[0].Trim() != flights.Header)
         {
-            return new List<ImportError> { new ImportError(1, "Header", $"The first line must be: {flights.Header}") };
+            return new List<ImportError> { new ImportError(1, $"The first line must be: {flights.Header}") };
         }
 
         var errors = new List<ImportError>();
@@ -45,19 +41,19 @@ public sealed class FlightImportService(FlightRepository flights)
             if (flight == null)
                 continue; // couldn't read this line, the errors are already added
 
-            foreach (var error in FlightValidator.Validate(flight))
+            foreach (string message in FlightValidator.Validate(flight))
             {
-                errors.Add(new ImportError(lineNumber, error.Field, error.Message));
+                errors.Add(new ImportError(lineNumber, message));
             }
 
             if (existingFlights.Any(f => f.FlightNumber == flight.FlightNumber))
             {
-                errors.Add(new ImportError(lineNumber, "Flight Number", $"Flight {flight.FlightNumber} already exists in the system."));
+                errors.Add(new ImportError(lineNumber, $"Flight {flight.FlightNumber} already exists in the system."));
             }
 
             if (newFlights.Any(f => f.FlightNumber == flight.FlightNumber))
             {
-                errors.Add(new ImportError(lineNumber, "Flight Number", $"Flight {flight.FlightNumber} appears more than once in this file."));
+                errors.Add(new ImportError(lineNumber, $"Flight {flight.FlightNumber} appears more than once in this file."));
             }
 
             newFlights.Add(flight);
@@ -77,7 +73,7 @@ public sealed class FlightImportService(FlightRepository flights)
         string[] values = line.Split(',');
         if (values.Length != 9)
         {
-            errors.Add(new ImportError(lineNumber, "Line", $"Expected 9 values separated by commas, but found {values.Length}."));
+            errors.Add(new ImportError(lineNumber, $"Expected 9 values separated by commas, but found {values.Length}."));
             return null;
         }
 
@@ -117,7 +113,7 @@ public sealed class FlightImportService(FlightRepository flights)
 
         if (!DateTime.TryParse(text, out DateTime date))
         {
-            errors.Add(new ImportError(lineNumber, "Departure Date", $"'{text}' is not a date. Use the format {CsvFormat.DateFormat}."));
+            errors.Add(new ImportError(lineNumber, $"Departure Date '{text}' is not a date. Use the format {CsvFormat.DateFormat}."));
         }
 
         return date;
@@ -130,7 +126,7 @@ public sealed class FlightImportService(FlightRepository flights)
 
         if (!decimal.TryParse(text, out decimal price))
         {
-            errors.Add(new ImportError(lineNumber, fieldName, $"'{text}' is not a number. Use a number like 250 or 199.99."));
+            errors.Add(new ImportError(lineNumber, $"{fieldName} '{text}' is not a number. Use a number like 250 or 199.99."));
             return null;
         }
 

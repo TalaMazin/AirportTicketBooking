@@ -1,40 +1,38 @@
 using System.Reflection;
 using AirportTicketBooking.Models;
-using AirportTicketBooking.Storage;
 
 namespace AirportTicketBooking.Validation;
-
-public sealed record ValidationError(string Field, string Message);
 
 // checks a flight using the attributes in Flight.cs (with reflection)
 public static class FlightValidator
 {
-    public static List<ValidationError> Validate(Flight flight)
+    // returns a list of error messages (empty list = the flight is valid)
+    public static List<string> Validate(Flight flight)
     {
-        var errors = new List<ValidationError>();
+        var errors = new List<string>();
 
         foreach (var property in GetFields())
         {
-            string fieldName = ToDisplayName(property.Name);
-            object? value = property.GetValue(flight);
-            var rules = property.GetCustomAttributes<ValidationRuleAttribute>().ToList();
+            string fieldName = ToDisplayName(property.Name);   // e.g. "Departure Date"
+            object? value = property.GetValue(flight);         // e.g. 2027-03-15 08:30
+            var rules = property.GetCustomAttributes<ValidationRuleAttribute>().ToList();   // e.g. [Required], [FutureDate]
 
-            // if the value is empty, we only check if it was required
+            // empty value: the only thing to check is if it's required
             if (IsMissing(value))
             {
                 if (rules.Any(r => r is RequiredAttribute))
                 {
-                    errors.Add(new ValidationError(fieldName, fieldName + " is required."));
+                    errors.Add(fieldName + " is required.");
                 }
                 continue;
             }
 
+            // not empty: check every rule
             foreach (var rule in rules)
             {
                 if (!rule.IsValid(value!))
                 {
-                    string text = value is DateTime date ? CsvFormat.FormatDate(date) : value!.ToString()!;
-                    errors.Add(new ValidationError(fieldName, $"{fieldName} '{text}' is not valid: {rule.Description}."));
+                    errors.Add($"{fieldName} is not valid: {rule.Description}.");
                 }
             }
         }
@@ -42,18 +40,18 @@ public static class FlightValidator
         // these rules compare two fields so I wrote them as normal ifs
         if (flight.DepartureAirport != "" && flight.DepartureAirport.ToLower() == flight.ArrivalAirport.ToLower())
         {
-            errors.Add(new ValidationError("Arrival Airport", "Arrival Airport must be different from Departure Airport."));
+            errors.Add("Arrival Airport must be different from Departure Airport.");
         }
 
         // if BusinessPrice is null this is false, so no error (null means no business class)
         if (flight.BusinessPrice < flight.EconomyPrice)
         {
-            errors.Add(new ValidationError("Business Price", "Business Price must not be less than Economy Price."));
+            errors.Add("Business Price must not be less than Economy Price.");
         }
 
         if (flight.FirstClassPrice < flight.EconomyPrice || flight.FirstClassPrice < flight.BusinessPrice)
         {
-            errors.Add(new ValidationError("First Class Price", "First Class Price must not be less than the Economy and Business prices."));
+            errors.Add("First Class Price must not be less than the Economy and Business prices.");
         }
 
         return errors;

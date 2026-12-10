@@ -75,7 +75,7 @@ public sealed class ManagerMenu(BookingService bookings, FlightImportService imp
         Console.WriteLine($"The file has {errors.Count} error(s), so no flights were imported. Fix them and try again:");
         foreach (var error in errors)
         {
-            Console.WriteLine($"  Line {error.Line}, {error.Field}: {error.Message}");
+            Console.WriteLine($"  Line {error.Line}: {error.Message}");
         }
     }
 
