@@ -22,7 +22,7 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
             FlightNumber = flight.FlightNumber,
             PassengerId = passengerId,
             Class = flightClass,
-            Price = flight.GetPrice(flightClass)!.Value, // ! is safe: CheckFlight made sure the class is offered
+            Price = flight.GetPrice(flightClass) ?? 0,
             BookedAt = DateTime.Now,
         };
 
@@ -49,7 +49,7 @@ public sealed class BookingService(BookingRepository bookings, FlightRepository 
         {
             FlightNumber = newFlight.FlightNumber,
             Class = newClass,
-            Price = newFlight.GetPrice(newClass)!.Value,
+            Price = newFlight.GetPrice(newClass) ?? 0,
         };
 
         await bookings.UpdateAsync(updatedBooking);
