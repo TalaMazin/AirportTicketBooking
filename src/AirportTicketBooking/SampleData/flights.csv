@@ -1,9 +1,11 @@
 FlightNumber,DepartureCountry,DestinationCountry,DepartureDate,DepartureAirport,ArrivalAirport,EconomyPrice,BusinessPrice,FirstClassPrice
-RJ101,Jordan,United Kingdom,2027-03-15 08:30,Queen Alia International (AMM),London Heathrow (LHR),320.00,950.00,2100.00
-RJ102,United Kingdom,Jordan,2027-03-22 13:45,London Heathrow (LHR),Queen Alia International (AMM),340.00,990.00,2150.00
-EK202,United Arab Emirates,France,2027-04-02 02:15,Dubai International (DXB),Paris Charles de Gaulle (CDG),410.00,1450.00,3900.00
-TK310,Turkey,Germany,2027-04-02 10:00,Istanbul Airport (IST),Frankfurt (FRA),180.00,620.00,
-QR455,Qatar,Japan,2027-05-10 22:40,Hamad International (DOH),Tokyo Haneda (HND),780.00,2900.00,6200.00
-RJ500,Jordan,Egypt,2027-05-10 07:00,Queen Alia International (AMM),Cairo International (CAI),120.00,,
-LH620,Germany,United States,2027-06-01 11:20,Frankfurt (FRA),New York John F. Kennedy (JFK),520.00,2300.00,5100.00
-AF730,France,Jordan,2027-06-18 16:05,Paris Charles de Gaulle (CDG),Queen Alia International (AMM),290.00,880.00,
+MS710,Egypt,Saudi Arabia,2027-01-25 09:00,Cairo International (CAI),King Khalid International (RUH),140.00,420.00,
+SV301,Saudi Arabia,United Arab Emirates,2027-02-03 07:30,King Khalid International (RUH),Dubai International (DXB),110.00,350.00,900.00
+EK203,France,United Arab Emirates,2027-02-14 21:10,Paris Charles de Gaulle (CDG),Dubai International (DXB),430.00,1500.00,4000.00
+BA155,United Kingdom,Jordan,2027-02-20 14:00,London Heathrow (LHR),Queen Alia International (AMM),350.00,1100.00,2400.00
+QR460,Japan,Qatar,2027-03-01 23:55,Tokyo Haneda (HND),Hamad International (DOH),800.00,3000.00,6400.00
+AZ808,Italy,Jordan,2027-03-10 12:15,Rome Fiumicino (FCO),Queen Alia International (AMM),240.00,750.00,
+IB320,Spain,Germany,2027-04-10 08:40,Madrid Barajas (MAD),Frankfurt (FRA),130.00,410.00,
+LH621,United States,Germany,2027-06-08 17:30,New York John F. Kennedy (JFK),Frankfurt (FRA),540.00,2350.00,5200.00
+RJ262,Jordan,United States,2027-07-01 01:30,Queen Alia International (AMM),New York John F. Kennedy (JFK),780.00,2600.00,
+TK311,Germany,Turkey,2027-08-15 15:50,Frankfurt (FRA),Istanbul Airport (IST),190.00,640.00,

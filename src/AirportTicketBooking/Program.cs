@@ -8,6 +8,18 @@ Console.OutputEncoding = Encoding.UTF8;
 var dataDirectory = Environment.GetEnvironmentVariable("AIRPORT_DATA_DIR")
                     ?? Path.Combine(AppContext.BaseDirectory, "Data");
 
+// first run: there is no data folder yet, so start with the sample flights, passengers and bookings
+if (!Directory.Exists(dataDirectory))
+{
+    Directory.CreateDirectory(dataDirectory);
+
+    string startDataFolder = Path.Combine(AppContext.BaseDirectory, "SampleData", "StartData");
+    foreach (string file in Directory.GetFiles(startDataFolder))
+    {
+        File.Copy(file, Path.Combine(dataDirectory, Path.GetFileName(file)));
+    }
+}
+
 var flightRepository = new FlightRepository(Path.Combine(dataDirectory, "flights.csv"));
 var bookingRepository = new BookingRepository(Path.Combine(dataDirectory, "bookings.csv"));
 var passengerRepository = new PassengerRepository(Path.Combine(dataDirectory, "passengers.csv"));

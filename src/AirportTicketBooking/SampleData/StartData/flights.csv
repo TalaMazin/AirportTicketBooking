@@ -1,0 +1,11 @@
+FlightNumber,DepartureCountry,DestinationCountry,DepartureDate,DepartureAirport,ArrivalAirport,EconomyPrice,BusinessPrice,FirstClassPrice
+RJ101,Jordan,United Kingdom,2027-03-15 08:30,Queen Alia International (AMM),London Heathrow (LHR),320.00,950.00,2100.00
+RJ102,United Kingdom,Jordan,2027-03-22 13:45,London Heathrow (LHR),Queen Alia International (AMM),340.00,990.00,2150.00
+EK202,United Arab Emirates,France,2027-04-02 02:15,Dubai International (DXB),Paris Charles de Gaulle (CDG),410.00,1450.00,3900.00
+TK310,Turkey,Germany,2027-04-02 10:00,Istanbul Airport (IST),Frankfurt (FRA),180.00,620.00,
+QR455,Qatar,Japan,2027-05-10 22:40,Hamad International (DOH),Tokyo Haneda (HND),780.00,2900.00,6200.00
+RJ500,Jordan,Egypt,2027-05-10 07:00,Queen Alia International (AMM),Cairo International (CAI),120.00,,
+LH620,Germany,United States,2027-06-01 11:20,Frankfurt (FRA),New York John F. Kennedy (JFK),520.00,2300.00,5100.00
+AF730,France,Jordan,2027-06-18 16:05,Paris Charles de Gaulle (CDG),Queen Alia International (AMM),290.00,880.00,
+RJ103,Jordan,Turkey,2027-01-12 06:45,Queen Alia International (AMM),Istanbul Airport (IST),150.00,480.00,
+RJ104,Turkey,Jordan,2027-01-19 18:20,Istanbul Airport (IST),Queen Alia International (AMM),160.00,500.00,
