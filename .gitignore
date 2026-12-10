@@ -1,0 +1,12 @@
+# build output
+bin/
+obj/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+
+# test results
+TestResults/

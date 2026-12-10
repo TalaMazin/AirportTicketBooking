@@ -1,0 +1,8 @@
+FlightNumber,DepartureCountry,DestinationCountry,DepartureDate,DepartureAirport,ArrivalAirport,EconomyPrice,BusinessPrice,FirstClassPrice
+ZZ900,Jordan,Italy,2027-07-01 09:00,Queen Alia International (AMM),Rome Fiumicino (FCO),260.00,800.00,1900.00
+rj9,Jordan,Italy,2027-07-02 09:00,Queen Alia International (AMM),Rome Fiumicino (FCO),260.00,,
+ZZ901,,Spain,2024-01-01 10:00,Madrid Barajas (MAD),Madrid Barajas (MAD),150.00,,
+ZZ902,Spain,Portugal,next tuesday,Madrid Barajas (MAD),Lisbon (LIS),abc,,
+ZZ903,Greece,Cyprus,2027-08-01 12:00,Athens (ATH),Larnaca (LCA),300.00,250.00,200.00
+ZZ900,Jordan,Italy,2027-07-03 09:00,Queen Alia International (AMM),Rome Fiumicino (FCO),260.00,,
+ZZ904,Jordan,Italy,2027-07-04 09:00
